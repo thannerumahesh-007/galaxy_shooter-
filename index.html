@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Galaxy Background GIF -->
+        <div id="galaxy-bg"></div>
+        <!-- Canvas for all WebGL/2D Rendering -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- UI Layer for HUD -->
+        <div id="ui-layer" class="hidden">
+            <div class="top-bar">
+                <div class="stats">
+                    <p>SCORE: <span id="score">0</span></p>
+                    <p>HIGH SCORE: <span id="high-score">0</span></p>
+                </div>
+                <div class="galaxy-info">
+                    <h1 id="galaxy-name" class="neon-text">Alpha Quadrant</h1>
+                </div>
+                <div class="economy">
+                    <p class="neon-crystals">CRYSTALS: <span id="crystals">0</span></p>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <div class="bars-wrapper">
+                    <div class="bar-label">HULL INTEGRITY</div>
+                    <div class="health-container">
+                        <div id="health-bar"></div>
+                    </div>
+                    <div class="bar-label">ENERGY SHIELD</div>
+                    <div class="shield-container">
+                        <div id="shield-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu Overlay -->
+        <div id="start-overlay" class="overlay">
+            <h1 class="neon-text" style="font-size: 4rem; margin-bottom: 10px; color: #0ff; text-shadow: 0 0 10px #0ff, 0 0 40px #0ff;">GALAXY SHOOTER</h1>
+            <p style="margin-bottom: 40px; font-size: 1.2rem; letter-spacing: 2px;">W A S D to Move | SPACE to Shoot</p>
+            <button id="btn-start" class="action-btn">START GAME</button>
+        </div>
+
+        <!-- Shop / Game Over Overlay -->
+        <div id="shop-overlay" class="overlay hidden">
+            <h1 class="neon-text critical-text">SYSTEM FAILURE</h1>
+            <h2 class="sub-critical">HULL DESTROYED</h2>
+            
+            <div class="shop-container">
+                <h3 class="shop-title">UPGRADE TERMINAL</h3>
+                <p class="shop-balance">AVAILABLE CRYSTALS: <span id="shop-crystals" class="neon-crystals">0</span></p>
+                
+                <div class="upgrades">
+                    <div class="upgrade-item">
+                        <h4>MAX SPEED</h4>
+                        <p class="lvl-text">Level: <span id="lvl-speed">0</span>/5</p>
+                        <button id="btn-upgrade-speed" class="upgrade-btn">
+                            UPGRADE <br> (<span id="cost-speed">10</span> <span class="crystal-icon">♦</span>)
+                        </button>
+                    </div>
+                    <div class="upgrade-item">
+                        <h4>FIRE RATE</h4>
+                        <p class="lvl-text">Level: <span id="lvl-fireRate">0</span>/5</p>
+                        <button id="btn-upgrade-fireRate" class="upgrade-btn">
+                            UPGRADE <br> (<span id="cost-fireRate">15</span> <span class="crystal-icon">♦</span>)
+                        </button>
+                    </div>
+                    <div class="upgrade-item">
+                        <h4>STARTING SHIELD</h4>
+                        <p class="lvl-text">Level: <span id="lvl-shield">0</span>/5</p>
+                        <button id="btn-upgrade-shield" class="upgrade-btn">
+                            UPGRADE <br> (<span id="cost-shield">20</span> <span class="crystal-icon">♦</span>)
+                        </button>
+                    </div>
+                </div>
+                
+                <button id="btn-restart" class="action-btn">REBOOT SYSTEM</button>
+            </div>
+        </div>
+
+        <!-- Warp Transition Overlay -->
+        <div id="warp-overlay" class="overlay hidden warp-bg">
+            <h1 class="neon-text warp-text pulse-fast">WARPING TO NEW GALAXY...</h1>
+            <p class="warp-subtext">GRAVITATIONAL ANOMALY DETECTED</p>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
